@@ -2,7 +2,7 @@
 
 Site pessoal de portfólio, feito para apresentar minha trajetória como desenvolvedor Full Stack em início de carreira: sobre mim, projetos, experiências, habilidades, certificados e contato.
 
-🔗 **Acesse online:** https://kauanfelixsilva.github.io/portif-lio/
+🔗 **Acesse online:** https://kauanfelixsilva.github.io/Portifolio/
 
 ## Funcionalidades
 
