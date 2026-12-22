@@ -1,15 +1,53 @@
 // ===== Sempre abrir a página no topo =====
 // O navegador guarda a posição da rolagem e o #ancora da URL.
 // Sem isso, ao atualizar a página ela pulava direto para "Contato".
+// Os links do menu não colocam mais #ancora na URL, então um # só aparece
+// quando alguém compartilha um link direto (ex.: .../#projetos). Nesse caso,
+// a página abre na seção do link; senão, abre no topo.
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
-if (window.location.hash) {
-  history.replaceState(null, '', window.location.pathname + window.location.search);
-}
 window.addEventListener('load', () => {
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  const alvo = window.location.hash && document.getElementById(window.location.hash.slice(1));
+  if (alvo) {
+    alvo.scrollIntoView({ behavior: 'instant' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 });
+
+// Ano atual no rodapé
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+// ===== Janelas (dialog) com animação ao fechar =====
+// O <dialog> some na hora ao fechar. Aqui ele ganha a classe "fechando",
+// roda a animação de saída do CSS e só depois fecha de verdade.
+const semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function fecharJanela(janela) {
+  if (!janela.open || janela.classList.contains('fechando')) return;
+  if (semAnimacao.matches) {
+    janela.close();
+    return;
+  }
+  janela.classList.add('fechando');
+  janela.addEventListener('animationend', () => janela.close(), { once: true });
+}
+
+function prepararJanela(janela) {
+  janela.querySelector('.fechar').addEventListener('click', () => fecharJanela(janela));
+  // Fecha clicando fora da janela
+  janela.addEventListener('click', (evento) => {
+    if (evento.target === janela) fecharJanela(janela);
+  });
+  // Tecla Esc: usa a mesma animação
+  janela.addEventListener('cancel', (evento) => {
+    evento.preventDefault();
+    fecharJanela(janela);
+  });
+  // Garante que a próxima abertura comece limpa
+  janela.addEventListener('close', () => janela.classList.remove('fechando'));
+}
 
 // ===== O que eu sei fazer com cada habilidade =====
 const habilidades = {
@@ -130,16 +168,13 @@ document.querySelectorAll('[data-habilidade]').forEach((botao) => {
   });
 });
 
-// Fecha no "x" ou clicando fora do card (a tecla Esc já fecha sozinha)
-card.querySelector('.fechar').addEventListener('click', () => card.close());
-card.addEventListener('click', (evento) => {
-  if (evento.target === card) card.close();
-});
+// Fecha no "x", clicando fora do card ou com a tecla Esc
+prepararJanela(card);
 
-// ===== Menu: rolagem suave sem colocar #ancora na URL =====
+// ===== Links internos: rolagem suave sem colocar #ancora na URL =====
 const linksMenu = document.querySelectorAll('.nav a');
 
-document.querySelectorAll('.nav a, .logo').forEach((link) => {
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (evento) => {
     const destino = document.querySelector(link.getAttribute('href'));
     if (!destino) return;
@@ -205,19 +240,26 @@ botaoTopo.addEventListener('click', () => {
 });
 
 // ===== Elementos aparecem suavemente ao rolar =====
+// (o topo da página tem a própria animação de entrada, feita no CSS)
 const animados = document.querySelectorAll(
-  '.sobre-container, .card, .experiencia, .formacao-card, .lista li, .categoria, .social'
+  '.card, .experiencia, .formacao-card, .lista li, .categoria, .social'
 );
 
 const observadorAnimacao = new IntersectionObserver((entradas, observador) => {
   entradas.forEach((entrada) => {
+    const elemento = entrada.target;
     if (!entrada.isIntersecting) return;
-    entrada.target.classList.add('aparecer');
-    observador.unobserve(entrada.target);
-    // Depois de aparecer, tira o atraso para não atrapalhar outros efeitos
-    entrada.target.addEventListener('transitionend', () => {
-      entrada.target.style.transitionDelay = '';
-    }, { once: true });
+    elemento.classList.add('aparecer');
+    observador.unobserve(elemento);
+    // Depois de aparecer, tira as classes e o atraso para o hover
+    // de cada elemento voltar a usar a própria transição
+    function terminar(evento) {
+      if (evento.target !== elemento || evento.propertyName !== 'opacity') return;
+      elemento.removeEventListener('transitionend', terminar);
+      elemento.classList.remove('animar', 'aparecer');
+      elemento.style.transitionDelay = '';
+    }
+    elemento.addEventListener('transitionend', terminar);
   });
 }, { threshold: 0.15 });
 
@@ -409,6 +451,10 @@ function mostrarImagem(indice) {
   const imagens = projetoAtual.imagens;
   imagemAtual = (indice + imagens.length) % imagens.length; // dá a volta no fim e no começo
   projetoImagem.src = imagens[imagemAtual].src;
+  // Reinicia a animação de troca de imagem
+  projetoImagem.classList.remove('trocar');
+  void projetoImagem.offsetWidth;
+  projetoImagem.classList.add('trocar');
   projetoImagem.alt = imagens[imagemAtual].legenda;
   projetoLegenda.textContent = imagens[imagemAtual].legenda;
   projetoMiniaturas.querySelectorAll('button').forEach((botao, i) => {
@@ -479,12 +525,8 @@ document.querySelectorAll('[data-projeto]').forEach((botao) => {
 
 janelaProjeto.querySelector('.galeria-anterior').addEventListener('click', () => mostrarImagem(imagemAtual - 1));
 janelaProjeto.querySelector('.galeria-proxima').addEventListener('click', () => mostrarImagem(imagemAtual + 1));
-janelaProjeto.querySelector('.fechar').addEventListener('click', () => janelaProjeto.close());
-
-// Fecha clicando fora da janela
-janelaProjeto.addEventListener('click', (evento) => {
-  if (evento.target === janelaProjeto) janelaProjeto.close();
-});
+// Fecha no "x", clicando fora da janela ou com a tecla Esc
+prepararJanela(janelaProjeto);
 
 // Setas do teclado trocam a imagem
 janelaProjeto.addEventListener('keydown', (evento) => {

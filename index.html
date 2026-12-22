@@ -30,8 +30,7 @@
 
 <header class="header">
   <div class="header-conteudo">
-  <a href="#sobre" class="logo"><span>
-  </span></a>
+  <a href="#sobre" class="logo">Kauan <span>Felix</span></a>
 
   <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
     <span></span>
@@ -53,13 +52,17 @@
 <main>
   <section id="sobre" class="sobre">
     <div class="container sobre-container">
-      <img src="imagens/foto.jpeg" alt="Foto Kauan">
+      <img src="imagens/foto.jpeg" alt="Foto de Kauan Felix" width="600" height="800">
       <div class="sobre-texto">
-        <h1>Desenvolvedor Full Stack</h1>
-        <p>
-          Me chamo Kauan Felix, estudante de Análise e Desenvolvimento de Sistemas na Universidade Cruzeiro do Sul. Desenvolvo sistemas web com PHP, JavaScript e MySQL, do banco de dados à interface, e hoje trabalho com suporte técnico e tecnologia educacional. Meu objetivo é atuar como desenvolvedor em uma empresa de tecnologia.
+        <h1>Kauan Felix</h1>
+        <p class="sobre-cargo">Desenvolvedor Full Stack</p>
+        <p class="sobre-resumo">
+          Estudante de Análise e Desenvolvimento de Sistemas na Universidade Cruzeiro do Sul. Desenvolvo sistemas web com PHP, JavaScript e MySQL, do banco de dados à interface, e hoje trabalho com suporte técnico e tecnologia educacional. Meu objetivo é atuar como desenvolvedor em uma empresa de tecnologia.
         </p>
-        <a href="curriculo.pdf" class="btn">Baixar Currículo</a>
+        <div class="sobre-acoes">
+          <a href="#projetos" class="btn btn-cheio">Ver projetos</a>
+          <a href="curriculo.pdf" class="btn" download="Curriculo-Kauan-Felix.pdf">Baixar currículo</a>
+        </div>
       </div>
     </div>
   </section>
@@ -71,30 +74,7 @@
       <div class="projetos-grid">
 
         <article class="card">
-          <img src="imagens/Login.jpg" alt="Tela do Sistema Perfumaria">
-          <h3>Sistema Perfumaria</h3>
-          <ul class="tecnologias"><li>PHP</li><li>JavaScript</li></ul>
-          <p>Sistema comercial para uma pequena loja de perfumes, com controle financeiro e operacional. Calcula as margens de lucro com precisão, roda localmente com boa performance e se adapta a qualquer tamanho de tela.</p>
-          <button type="button" class="btn-detalhes" data-projeto="perfumaria">Ver detalhes</button>
-          <div class="card-rodape">
-            <span class="selo">Código privado</span>
-            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7514086268331372544/" target="_blank" rel="noopener">Ver no LinkedIn</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <img src="imagens/emprestimo.png" alt="Tela do Sistema de Agendamento de iPads">
-          <h3>Sistema de Agendamento de iPads</h3>
-          <ul class="tecnologias"><li>PHP</li><li>JavaScript</li></ul>
-          <p>Sistema para agendar iPads e salas de aula no dia a dia. Hoje, o professor faz o pedido e a equipe de tecnologia confere a disponibilidade, agenda e responde manualmente. Com o sistema, o próprio professor fará o agendamento em um só lugar.</p>
-          <button type="button" class="btn-detalhes" data-projeto="ipads">Ver detalhes</button>
-          <div class="card-rodape">
-            <span class="selo selo-andamento">Em desenvolvimento</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <img src="imagens/barbearia.png" alt="Tela do Site Barbearia">
+          <div class="card-imagem"><img src="imagens/barbearia.png" alt="Tela do Site Barbearia" width="800" height="373" loading="lazy"></div>
           <h3>Site Barbearia</h3>
           <ul class="tecnologias"><li>PHP</li><li>MySQL</li></ul>
           <p>Sistema de agendamento para barbearia, feito em PHP puro e MySQL, sem frameworks. O cliente escolhe serviço, dia, profissional e horário livre; os profissionais gerenciam a agenda por um painel. Foco em arquitetura em camadas, regras de negócio documentadas, testes automatizados e proteção contra os ataques mais comuns da web.</p>
@@ -106,7 +86,30 @@
         </article>
 
         <article class="card">
-          <img src="imagens/formulario.png" alt="Tela do Sistema de Cadastro e Login">
+          <div class="card-imagem"><img src="imagens/Login.jpg" alt="Tela do Sistema Perfumaria" width="800" height="450" loading="lazy"></div>
+          <h3>Sistema Perfumaria</h3>
+          <ul class="tecnologias"><li>PHP</li><li>JavaScript</li></ul>
+          <p>Sistema comercial para uma pequena loja de perfumes, com controle financeiro e operacional. Calcula as margens de lucro com precisão, roda localmente com boa performance e se adapta a qualquer tamanho de tela.</p>
+          <button type="button" class="btn-detalhes" data-projeto="perfumaria">Ver detalhes</button>
+          <div class="card-rodape">
+            <span class="selo">Código privado</span>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7514086268331372544/" target="_blank" rel="noopener">Ver no LinkedIn</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-imagem"><img src="imagens/emprestimo.png" alt="Tela do Sistema de Agendamento de iPads" width="1349" height="629" loading="lazy"></div>
+          <h3>Sistema de Agendamento de iPads</h3>
+          <ul class="tecnologias"><li>PHP</li><li>JavaScript</li></ul>
+          <p>Sistema para agendar iPads e salas de aula no dia a dia. Hoje, o professor faz o pedido e a equipe de tecnologia confere a disponibilidade, agenda e responde manualmente. Com o sistema, o próprio professor fará o agendamento em um só lugar.</p>
+          <button type="button" class="btn-detalhes" data-projeto="ipads">Ver detalhes</button>
+          <div class="card-rodape">
+            <span class="selo selo-andamento">Em desenvolvimento</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-imagem"><img src="imagens/formulario.png" alt="Tela do Sistema de Cadastro e Login" width="800" height="370" loading="lazy"></div>
           <h3>Sistema de Cadastro e Login</h3>
           <ul class="tecnologias"><li>PHP</li><li>MySQL</li></ul>
           <p>Sistema de cadastro e login de usuários em PHP e MySQL, feito para praticar desenvolvimento web. Permite criar uma conta com dados pessoais, entrar com e-mail e senha (armazenada com hash), acessar uma página restrita a usuários logados e sair da conta.</p>
@@ -118,7 +121,7 @@
         </article>
 
         <article class="card">
-          <img src="imagens/pjandroid.png" alt="Tela do Projeto Android">
+          <div class="card-imagem"><img src="imagens/pjandroid.png" alt="Tela do Projeto Android" width="800" height="375" loading="lazy"></div>
           <h3>Projeto Android</h3>
           <ul class="tecnologias"><li>HTML</li><li>CSS</li></ul>
           <p>Página informativa sobre a história do mascote do Android, dos primeiros conceitos (os Dandroids) até o atual Bugdroid. Feita para praticar HTML5 e CSS3, com layout responsivo e organizado.</p>
@@ -126,7 +129,7 @@
         </article>
 
         <article class="card">
-          <img src="imagens/pjcordel.png" alt="Tela do Projeto Cordel">
+          <div class="card-imagem"><img src="imagens/pjcordel.png" alt="Tela do Projeto Cordel" width="800" height="373" loading="lazy"></div>
           <h3>Projeto Cordel</h3>
           <ul class="tecnologias"><li>HTML</li><li>CSS</li></ul>
           <p>Página dedicada ao poema "Cordel Moderno", de Milton Duarte, feita para praticar HTML5 e CSS3. Usa seções com estilos diferentes, imagens de fundo e tipografia personalizada para acompanhar a leitura do poema.</p>
@@ -144,13 +147,27 @@
       <div class="linha-tempo">
 
         <article class="experiencia">
-          <span class="experiencia-data">Atual</span>
+          <span class="experiencia-data">Ago 2025 – atual</span>
           <h3>Suporte Técnico e Tecnologia Educacional</h3>
+          <p class="experiencia-instituicao">Colégio Marista Arquidiocesano</p>
           <ul>
             <li>Suporte técnico a usuários, diagnosticando e solucionando problemas de hardware, software e rede.</li>
             <li>Apoio a atividades de Tecnologia Educacional com Scratch, Tinkercad, Canva e Microsoft PowerPoint.</li>
             <li>Suporte a aulas de robótica educacional e programação com Micro:bit e LEGO Mindstorms NXT.</li>
             <li>Criação de conteúdos educacionais digitais e suporte no uso das ferramentas do Microsoft 365.</li>
+          </ul>
+        </article>
+
+        <article class="experiencia">
+          <span class="experiencia-data">Mai 2024 – Jun 2025</span>
+          <h3>Jovem Aprendiz – Administrativo</h3>
+          <p class="experiencia-instituicao">Colégio Marista Arquidiocesano · Secretaria escolar</p>
+          <ul>
+            <li>Digitação de históricos escolares.</li>
+            <li>Emissão e impressão de declarações escolares.</li>
+            <li>Cadastro de bilhetes na SPTrans.</li>
+            <li>Arquivamento e organização de documentos.</li>
+            <li>Atendimento ao público na secretaria.</li>
           </ul>
         </article>
 
@@ -209,19 +226,30 @@
       <h2>Habilidades</h2>
       <p class="habilidades-dica">Clique em uma habilidade para ver o que eu sei fazer com ela.</p>
 
-      <ul class="lista">
-        <li><button type="button" data-habilidade="html">HTML</button></li>
-        <li><button type="button" data-habilidade="css">CSS</button></li>
-        <li><button type="button" data-habilidade="javascript">JavaScript</button></li>
-        <li><button type="button" data-habilidade="node">Node.js</button></li>
-        <li><button type="button" data-habilidade="php">PHP</button></li>
-        <li><button type="button" data-habilidade="laravel">Laravel</button></li>
-        <li><button type="button" data-habilidade="apis">API's</button></li>
-        <li><button type="button" data-habilidade="python">Python</button></li>
-        <li><button type="button" data-habilidade="mysql">MySQL</button></li>
-        <li><button type="button" data-habilidade="git">Git e GitHub</button></li>
-        <li><button type="button" data-habilidade="office">Pacote Office</button></li>
-      </ul>
+      <div class="habilidades-grupos">
+        <div class="habilidades-grupo">
+          <h3>Uso nos meus projetos</h3>
+          <ul class="lista">
+            <li><button type="button" data-habilidade="html">HTML</button></li>
+            <li><button type="button" data-habilidade="css">CSS</button></li>
+            <li><button type="button" data-habilidade="javascript">JavaScript</button></li>
+            <li><button type="button" data-habilidade="php">PHP</button></li>
+            <li><button type="button" data-habilidade="mysql">MySQL</button></li>
+            <li><button type="button" data-habilidade="apis">APIs</button></li>
+            <li><button type="button" data-habilidade="git">Git e GitHub</button></li>
+            <li><button type="button" data-habilidade="office">Pacote Office</button></li>
+          </ul>
+        </div>
+
+        <div class="habilidades-grupo">
+          <h3>Estudando agora</h3>
+          <ul class="lista lista-estudando">
+            <li><button type="button" data-habilidade="node">Node.js</button></li>
+            <li><button type="button" data-habilidade="laravel">Laravel</button></li>
+            <li><button type="button" data-habilidade="python">Python</button></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -270,7 +298,7 @@
 
       <div class="social">
         <a href="https://wa.me/5511932143220?text=Ol%C3%A1%2C%20Kauan!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kauanfelixdasilva08@gmail.com&amp;su=Contato%20pelo%20portf%C3%B3lio" target="_blank" rel="noopener">E-mail</a>
+        <a href="mailto:kauanfelixdasilva08@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">E-mail</a>
         <a href="https://github.com/kauanfelixsilva" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/kauan-felix-da-silva-8a4546295" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -278,7 +306,6 @@
   </section>
 </main>
 
-<!-- Mini card das habilidades (preenchido pelo JavaScript) -->
 <!-- Detalhes dos projetos (preenchido pelo JavaScript) -->
 <dialog id="projeto-detalhe" class="projeto-detalhe">
   <button type="button" class="fechar" aria-label="Fechar">&times;</button>
@@ -298,6 +325,7 @@
   </div>
 </dialog>
 
+<!-- Mini card das habilidades (preenchido pelo JavaScript) -->
 <dialog id="card-habilidade" class="card-habilidade">
   <button type="button" class="fechar" aria-label="Fechar">&times;</button>
   <h3 id="card-titulo"></h3>
@@ -307,7 +335,7 @@
 <button type="button" id="voltar-topo" class="voltar-topo" aria-label="Voltar ao topo">&uarr;</button>
 
 <footer class="rodape">
-  <p>Kauan Felix &mdash; Desenvolvedor Full Stack</p>
+  <p>&copy; <span id="ano">2026</span> Kauan Felix &mdash; Desenvolvedor Full Stack</p>
 </footer>
 </body>
 </html>
